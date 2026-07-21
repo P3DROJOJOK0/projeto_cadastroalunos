@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Cadastro de Alunos</title>
+  <link rel="stylesheet" href="sytle.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>🎓 Sistema de Cadastro de Alunos</h1>
+
+  <div class="card">
+    <form id="student-form">
+      <input type="hidden" id="doc-id">
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ra">RA do Aluno</label>
+          <input type="text" id="ra" required placeholder="Ex: 123456">
+        </div>
+        
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+          <input type="text" id="nome" required placeholder="Ex: João Silva">
+        </div>
+
+        <div class="form-group">
+          <label for="materia">Matéria</label>
+          <input type="text" id="materia" required placeholder="Ex: Matemática">
+        </div>
+
+        <div class="form-group">
+          <label for="nota">Nota</label>
+          <input type="number" id="nota" step="0.1" min="0" max="10" required placeholder="0.0 - 10.0">
+        </div>
+
+        <div class="form-group">
+          <label for="media">Média Final</label>
+          <input type="number" id="media" step="0.1" min="0" max="10" required placeholder="0.0 - 10.0">
+        </div>
+
+        <div class="media-container">
+          <div class="preview-box">
+            <video id="webcam" autoplay playsinline muted style="display:none; width: 100%; height: 100%; object-fit: cover;"></video>
+            <img id="photo-preview" src="https://via.placeholder.com/120?text=Sem+Foto" alt="Preview">
+          </div>
+
+          <div class="webcam-controls">
+            <input type="file" id="file-input" accept="image/*" style="display:none;">
+            <button type="button" class="btn-secondary" id="btn-upload">📁 Upload Arquivo</button>
+            <button type="button" class="btn-secondary" id="btn-webcam">📷 Ligar Webcam</button>
+            <button type="button" class="btn-primary" id="btn-capture" style="display:none;">📸 Capturar Foto</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-primary" id="btn-save">Cadastrar</button>
+        <button type="button" class="btn-warning" id="btn-update" style="display:none;">Alterar</button>
+        <button type="button" class="btn-danger" id="btn-delete" style="display:none;">Deletar</button>
+        <button type="button" class="btn-secondary" id="btn-search">Consultar (por RA)</button>
+        <button type="button" class="btn-secondary" id="btn-report">Relatório Geral</button>
+        <button type="button" class="btn-secondary btn-clear" id="btn-clear">Limpar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" id="report-section">
+    <h2>📋 Relatório Geral de Alunos</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>RA</th>
+            <th>Nome</th>
+            <th>Matéria</th>
+            <th>Nota</th>
+            <th>Média Final</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="student-table-body">
+          </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
